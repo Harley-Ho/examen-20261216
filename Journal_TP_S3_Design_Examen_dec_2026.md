@@ -50,7 +50,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 11:10 | E1 | Requete 1 | Etape 2 |
 | 11:56 | E2 | Fin Etape 2 | Etape 2 |
 | 12:18 | E1 | Etape 3 | Etape 3 |
-| 13:04 | E2 | Etape 4 - Salaire journalier de chaque chauffeur" | Etape 4 |
+| 13:04 | E2 | Etape 4 - Salaire journalier de chaque chauffeur | Etape 4 |
+| 13:26 | E1 | Fin etape 4 | Etape 4 |
 
 Etape 4 - Salaire journalier de chaque chauffeur
 
@@ -240,7 +241,7 @@ Dates testées (au moins une date avec panne, une date sans panne, une date en l
 
 ```sql
   SELECT
-      id_tracteur AS ID_TRACTEUR,
+      id_tracteur AS ID_TRACTEUR,E2 | Etape 4 - Salaire journalier de chaque chauffeur" | Etape 4 |
       nom_tracteur AS NOM_TRACTEUR
   FROM Tracteur 
   WHERE id_tracteur NOT IN(
