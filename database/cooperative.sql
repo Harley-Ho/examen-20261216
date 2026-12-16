@@ -47,6 +47,18 @@ CREATE TABLE IF NOT EXISTS Salaire(
     FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur)
 );
 
+CREATE TABLE IF NOT EXISTS Pourcentage(
+    id_pourcentage INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_effet TEXT NOT NULL,
+    pourcentage_superieur NUMBER NOT NULL,
+    pourcentage_inferieur NUMBER NOT NULL
+);
+
+INSERT INTO pourcentage(date_effet,pourcentage_superieur,pourcentage_inferieur) VALUES
+(2026-12-14,20,6),
+(2026-12-15,30,10),
+(2026-12-16,20,6);
+
 INSERT INTO Chauffeur(nom_chauffeur)VALUES
 ('RABEMANANJARA Tanjona'),
 ('RAZAFIMBELO Ryan'),
@@ -130,8 +142,8 @@ SELECT
     DATE(inter.date_heure_debut) AS JOUR,
     SUM(inter.recette) AS RECETTE_JOURNALIERE,
     CASE
-        WHEN SUM(inter.recette)>=t.recette_min THEN (SUM(inter.recette)*20)/100
-        ELSE (SUM(inter.recette)*6)/100
+        WHEN SUM(inter.recette)>=t.recette_min THEN (SUM(inter.recette)*p.pourcentage_superieur)/100
+        ELSE (SUM(inter.recette)*p.pourcentage_inferieur)/100
     END AS SALAIRE,
     t.recette_min AS RECETTE_MIN,
     inter.id_chauffeur AS ID_CHAUFFEUR,
@@ -139,5 +151,6 @@ SELECT
 FROM Intervention inter
 JOIN Chauffeur c ON c.id_chauffeur=inter.id_chauffeur
 JOIN Tracteur t ON t.id_tracteur=inter.id_tracteur
+JOIN Pourcentage p ON p.date_effet=JOUR
 GROUP BY JOUR,inter.id_chauffeur,inter.id_tracteur;
 

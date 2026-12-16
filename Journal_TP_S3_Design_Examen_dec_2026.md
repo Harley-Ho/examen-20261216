@@ -34,8 +34,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 1. Conception et base de données | E1, E2 | 08:46 | 10:49 | OUI |
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 10:49 | 11:56 | OUI |
 | 3. Pannes et disponibilité | E1 | 11:58 | 12:17 | OUI |
-| 4. Salaire et pourcentages modifiables | E2 | 12:01 | | NON |
-| 5. Application web (3 pages) | | | | NON |
+| 4. Salaire et pourcentages modifiables | E1,E2 | 12:01 | 13:25 | OUI |
+| 5. Application web (3 pages) | E1,E2 | 13:26 | | NON |
 | Bonus : interventions les plus rentables | | | | NON |
 | Bonus : taux de pannes mensuel | | | | NON |
 
@@ -297,15 +297,28 @@ Méthode choisie pour conserver les anciens salaires corrects (historique, date 
 Schéma de la table des pourcentages :
 
 ```sql
-
+  CREATE TABLE IF NOT EXISTS Pourcentage(
+    id_pourcentage INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_effet TEXT NOT NULL,
+    pourcentage_superieur NUMBER NOT NULL,
+    pourcentage_inferieur NUMBER NOT NULL
+  );
 ```
 
 Test réalisé (avant et après modification) :
 
 | Chauffeur | Jour | Salaire avant modification | Salaire après modification | Identique pour les anciens jours |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| RABEMANANJARA Tanjona | 2026-12-14 | 64000.0 | 64000.0 | OUI |
+| RAZAFIMBELO Ryan | 2026-12-14 | 30000.0 | 30000.0 | OUI |
+| RAJAOSON Nomena | 2026-12-14 | 40000.0 | 40000.0 | OUI |
+| RABEMANANJARA Tanjona | 2026-12-15 | 29000.0 | 43500.0 | NON |
+| RAZAFIMBELO Ryan | 2026-12-15 | 32000.0 | 48000.0 | NON |
+| RAJAOSON Nomena | 2026-12-15 | 35000.0 | 52500.0 | NON |
+| RABEMANANJARA Tanjona | 2026-12-16 | 24000.0 | 24000.0 | OUI |
+| RAZAFIMBELO Ryan | 2026-12-16 | 31000.0 | 31000.0 | OUI |
+| RAJAOSON Nomena | 2026-12-16 | 38000.0 | 38000.0 | OUI |
+
 
 ---
 

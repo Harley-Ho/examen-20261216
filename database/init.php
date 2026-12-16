@@ -52,6 +52,13 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS Salaire(
     FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur)
 )');
 
+$pdo->exec('CREATE TABLE IF NOT EXISTS Pourcentage(
+    id_pourcentage INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_effet TEXT NOT NULL,
+    pourcentage_superieur NUMBER NOT NULL,
+    pourcentage_inferieur NUMBER NOT NULL
+)');
+
 $pdo->beginTransaction();
 
 $st=$pdo->prepare('INSERT INTO Chauffeur(nom_chauffeur) VALUES(?)');
@@ -104,9 +111,17 @@ foreach (
      [3,'2026-12-15 14:00:00','2026-12-15 16:00:00'],
      [1,'2026-12-15 15:30:00','2026-12-15 17:15:00'],
      [2,'2026-12-16 09:30:00',null],
-    ]as $panne
-) {
+    ]as $panne){
     $st->execute($panne);
+}
+
+$st=$pdo->prepare('INSERT INTO pourcentage(date_effet,pourcentage_superieur,pourcentage_inferieur) VALUES(?, ?, ?)');
+foreach (
+    [['2026-12-14',20,6],
+     ['2026-12-15',30,10],
+     ['2026-12-16',20,6],
+    ]as $pourcentage){
+    $st->execute($pourcentage);
 }
 
 $pdo->commit();
