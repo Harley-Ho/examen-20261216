@@ -114,3 +114,14 @@ SELECT
     SUM(COALESCE(recette, 0) - COALESCE(montant_gasoil, 0)) AS benefice
 FROM Intervention
 GROUP BY jour;
+
+SELECT
+    id_tracteur AS ID_TRACTEUR,
+    nom_tracteur AS NOM_TRACTEUR
+FROM Tracteur 
+WHERE id_tracteur NOT IN(
+    SELECT id_tracteur
+    FROM Panne
+    WHERE date(date_debut)<='2026-12-15'
+    AND (date(date_fin) IS NULL OR date(date_fin)>='2026-12-15')
+);

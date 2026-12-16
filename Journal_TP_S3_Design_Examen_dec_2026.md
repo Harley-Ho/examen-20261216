@@ -32,12 +32,12 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
 | 1. Conception et base de données | E1, E2 | 08:46 | 10:49 | OUI |
-| 2. Requêtes SQL : activité et bénéfices | | | | |
-| 3. Pannes et disponibilité | | | | |
-| 4. Salaire et pourcentages modifiables | | | | |
-| 5. Application web (3 pages) | | | | |
-| Bonus : interventions les plus rentables | | | | |
-| Bonus : taux de pannes mensuel | | | | |
+| 2. Requêtes SQL : activité et bénéfices | E1,E2 | 10:49 | 11:56 | OUI |
+| 3. Pannes et disponibilité | E1 | 11:58 | 12:17 | OUI |
+| 4. Salaire et pourcentages modifiables | | | |  |
+| 5. Application web (3 pages) | | | | NON |
+| Bonus : interventions les plus rentables | | | | NON |
+| Bonus : taux de pannes mensuel | | | | NON |
 
 ### Commits principaux
 
@@ -214,12 +214,21 @@ Dates testées (au moins une date avec panne, une date sans panne, une date en l
 
 | Date testée | Tracteurs attendus | Tracteurs obtenus | Conforme |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 2026-12-14 | 1,3 | 1,3 | oui |
+| 2026-12-15 | 2 | 2 | oui |
+| 2026-12-16 | 1,3 | 1,3  | oui |
 
 ```sql
-
+  SELECT
+      id_tracteur AS ID_TRACTEUR,
+      nom_tracteur AS NOM_TRACTEUR
+  FROM Tracteur 
+  WHERE id_tracteur NOT IN(
+      SELECT id_tracteur
+      FROM Panne
+      WHERE date(date_debut)<='2026-12-16'
+      AND (date(date_fin) IS NULL OR date(date_fin)>='2026-12-16')
+  );
 ```
 
 ---
