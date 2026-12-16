@@ -54,6 +54,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 13:26 | E1 | Fin etape 4 | Etape 4 |
 | 15:07 | E2 | requetes liste et salaire | Etape 5 |
 | 15:09 | E1 | Fin Partie 5-Formulaire | Etape 5 |
+| 16:09 | E1 | Fin Partie 5-Liste | Etape 5 |
+
 
 requetes liste et salaire
 
