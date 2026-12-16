@@ -36,8 +36,8 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS Intervention(
 $pdo->exec('CREATE TABLE IF NOT EXISTS Panne(
     id_panne INTEGER PRIMARY KEY AUTOINCREMENT,
     id_tracteur INTEGER NOT NULL,
-    date_heure_debut TEXT NOT NULL,
-    date_heure_fin TEXT,
+    date_debut TEXT NOT NULL,
+    date_fin TEXT,
     FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur)
 )');
 

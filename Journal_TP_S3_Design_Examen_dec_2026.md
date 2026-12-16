@@ -45,7 +45,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |---|---|---|---|
 | 09:24 | E2 | Tables identifiees et creation du script | Etape 1 |
 | 09:24 | E1 | Creation de la structure flight | Etape 1 |
-| | | | |
+| 10:03 | E1 | Creation et execution de l'init.php pour creer la base | Etape 1 |
 
 ---
 
@@ -83,13 +83,59 @@ Coller ici le schéma (image ou texte) :
 
 ### 3.4 Script de création et données de test
 
-Fichiers du dépôt : `sql/` (indiquer les noms)
+Fichiers du dépôt : `database/cooperative.sql`
 
 ```sql
--- Coller ici les instructions principales (CREATE TABLE)
+    CREATE TABLE IF NOT EXISTS Chauffeur(
+      id_chauffeur INTEGER PRIMARY KEY AUTOINCREMENT,
+      nom_chauffeur TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS Tracteur(
+      id_tracteur INTEGER PRIMARY KEY AUTOINCREMENT,
+      nom_tracteur TEXT NOT NULL,
+      recette_min REAL NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS Parcelle(
+      id_parcelle INTEGER PRIMARY KEY AUTOINCREMENT,
+      nom_parcelle TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS Intervention(
+      id_intervention INTEGER PRIMARY KEY AUTOINCREMENT,
+      id_chauffeur INTEGER NOT NULL,
+      id_tracteur INTEGER NOT NULL,
+      id_parcelle INTEGER NOT NULL,
+      date_heure_debut TEXT NOT NULL,
+      date_heure_fin TEXT,
+      montant_gasoil REAL NOT NULL,
+      recette REAL NOT NULL,
+      FOREIGN KEY (id_chauffeur) REFERENCES Chauffeur(id_chauffeur),
+      FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur),
+      FOREIGN KEY (id_parcelle) REFERENCES Parcelle(id_parcelle)
+  );
+
+  CREATE TABLE IF NOT EXISTS Panne(
+      id_panne INTEGER PRIMARY KEY AUTOINCREMENT,
+      id_tracteur INTEGER NOT NULL,
+      date_debut TEXT NOT NULL,
+      date_fin TEXT,
+      FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur)
+  );
+
+  CREATE TABLE IF NOT EXISTS Salaire(
+      id_salaire INTEGER PRIMARY KEY AUTOINCREMENT,
+      id_chauffeur INTEGER NOT NULL,
+      id_tracteur INTEGER NOT NULL,
+      jour TEXT NOT NULL,
+      recette REAL NOT NULL,
+      FOREIGN KEY (id_chauffeur) REFERENCES Chauffeur(id_chauffeur),
+      FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur)
+  );
 ```
 
-Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours couverts.
+Jeu de données : 3 tracteurs,3 chauffeurs,10 interventions,3 jours couverts.
 
 ---
 
