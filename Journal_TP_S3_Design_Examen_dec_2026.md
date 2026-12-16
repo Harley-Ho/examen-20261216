@@ -175,28 +175,34 @@ Difficultés rencontrées :
 ### Demande 2 – Total du bénéfice par tracteur
 
 ```sql
-
+  SELECT 
+    Intervention.id_tracteur AS id,
+    nom_tracteur AS nom,
+    SUM(COALESCE(recette, 0) - COALESCE(montant_gasoil, 0)) AS benefice
+  FROM Intervention
+  JOIN Tracteur ON Tracteur.id_tracteur = Intervention.id_tracteur
+  GROUP BY Intervention.id_tracteur;
 ```
 
 Résultat obtenu :
 
-```text
-
-```
+>![Resultat requete 2](Captures/requete_2.png)
 
 Vérification manuelle d'au moins un total (calcul à la main) :
 
 ### Demande 3 – Total du bénéfice par jour
 
 ```sql
-
+  SELECT 
+    DATE(date_heure_debut) AS jour,
+    SUM(COALESCE(recette, 0) - COALESCE(montant_gasoil, 0)) AS benefice
+  FROM Intervention
+  GROUP BY jour;
 ```
 
 Résultat obtenu :
 
-```text
-
-```
+>![Resultat requete 3](Captures/requete_3.png)
 
 ---
 

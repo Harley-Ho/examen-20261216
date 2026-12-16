@@ -102,8 +102,15 @@ ORDER BY
     t.id_tracteur;
 
 SELECT 
-    id_tracteur AS id,
-    nom_tracteur AS nom
-    COALESCE(recette, 0) - COALESCE(montant_gasoil, 0) AS benefice
+    Intervention.id_tracteur AS id,
+    nom_tracteur AS nom,
+    SUM(COALESCE(recette, 0) - COALESCE(montant_gasoil, 0)) AS benefice
 FROM Intervention
-GROUP BY id_tracteur;
+JOIN Tracteur ON Tracteur.id_tracteur = Intervention.id_tracteur
+GROUP BY Intervention.id_tracteur;
+
+SELECT 
+    DATE(date_heure_debut) AS jour,
+    SUM(COALESCE(recette, 0) - COALESCE(montant_gasoil, 0)) AS benefice
+FROM Intervention
+GROUP BY jour;
