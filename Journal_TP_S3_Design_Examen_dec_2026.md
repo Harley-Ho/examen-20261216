@@ -50,6 +50,9 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 11:10 | E1 | Requete 1 | Etape 2 |
 | 11:56 | E2 | Fin Etape 2 | Etape 2 |
 | 12:18 | E1 | Etape 3 | Etape 3 |
+| 13:04 | E2 | Etape 4 - Salaire journalier de chaque chauffeur" | Etape 4 |
+
+Etape 4 - Salaire journalier de chaque chauffeur
 
 ---
 
