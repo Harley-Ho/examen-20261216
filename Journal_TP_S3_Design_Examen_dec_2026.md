@@ -52,6 +52,10 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 12:18 | E1 | Etape 3 | Etape 3 |
 | 13:04 | E2 | Etape 4 - Salaire journalier de chaque chauffeur | Etape 4 |
 | 13:26 | E1 | Fin etape 4 | Etape 4 |
+| 15:07 | E2 | requetes liste et salaire | Etape 5 |
+| 15:09 | E1 | Fin Partie 5-Formulaire | Etape 5 |
+
+requetes liste et salaire
 
 Etape 4 - Salaire journalier de chaque chauffeur
 
@@ -339,16 +343,18 @@ Test réalisé (avant et après modification) :
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | | | | |
-| Liste par jour avec filtre sur la date | | | | |
-| Salaire journalier et modification des pourcentages | | | | |
+| Saisie d'une intervention | / | InterventionController.php ( insertIntervention(), showFormulaire() ) | OUI | E1 |
+| Liste par jour avec filtre sur la date | InterventionController.php | OUI | E1,E2 |
+| Salaire journalier et modification des pourcentages | | | | E1,E2 |
 
 ### 7.3 Captures d'écran
 
 Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
-- Saisie d'une intervention : `![saisie](captures/saisie.png)`
-- Liste par jour : `![liste](captures/liste.png)`
+- Saisie d'une intervention : 
+>![Schema](Captures/saisie.png)
+- Liste par jour :
+>![Schema](Captures/liste.png)
 - Salaire : `![salaire](captures/salaire.png)`
 
 ### 7.4 Fonctionnalités non terminées ou limites connues

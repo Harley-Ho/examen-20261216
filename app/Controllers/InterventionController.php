@@ -23,6 +23,26 @@ class InterventionController
         $this->parcelle_model=new ParcelleModel(Flight::db());
     }
 
+    public function showListe(): void
+    {
+        Flight::render('liste');
+    }
+
+    public function showListeFilter(): void
+    {
+        $data=Flight::request()->data; 
+        $date=$data->date;
+        $liste=$this->intervention_model->getListe($date);
+        if($liste){
+            Flight::render('liste',['liste'=>$liste,'Insertion reussie','alert alert-success']);
+        }
+        else{
+            Flight::render('liste',['liste'=>$liste,'Insertion echouee','alert alert-danger']);
+        }
+        
+    }
+
+
     public function showFormulaire(string $message = '', string $class = ''): void
     {
         Flight::render('formulaire',[
@@ -53,30 +73,6 @@ class InterventionController
         else{
             $this->showFormulaire('Insertion echouee','alert alert-danger');
         }
-    }
-
-    public function getListe(PDO $db): array{
-        return $this->$db->query(' SELECT
-            DATE(inter.date_heure_debut) AS JOUR,
-            t.id_tracteur AS ID_TRACTEUR,
-            t.nom_tracteur AS NOM_TRACTEUR,
-            c.id_chauffeur AS ID_CHAUFFEUR,
-            c.nom_chauffeur AS NOM_CHAUFFEUR,
-            SUM(inter.hectare) AS HECTARE, 
-            SUM(inter.recette) AS RECETTE,
-            SUM(inter.montant_gasoil) AS GASOIL
-        FROM Intervention inter
-        JOIN Tracteur t ON inter.id_tracteur=t.id_tracteur
-        JOIN Chauffeur c ON inter.id_chauffeur=c.id_chauffeur
-        JOIN Parcelle p ON p.id_parcelle=inter.id_parcelle
-        GROUP BY
-            DATE(inter.date_heure_debut),
-            t.id_tracteur,
-            c.id_chauffeur
-        ORDER BY
-            JOUR,
-            t.id_tracteur;
-        ')->fetchAll();
     }
 
     public function getSalaire(PDO $db): array{
