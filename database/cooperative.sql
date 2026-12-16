@@ -100,3 +100,10 @@ GROUP BY
 ORDER BY
     JOUR,
     t.id_tracteur;
+
+SELECT 
+    id_tracteur AS id,
+    nom_tracteur AS nom
+    COALESCE(recette, 0) - COALESCE(montant_gasoil, 0) AS benefice
+FROM Intervention
+GROUP BY id_tracteur;
