@@ -9,19 +9,19 @@
 
 | Champ | Valeur |
 |---|---|
-| Promotion | |
-| Groupe (numéro ou nom) | |
-| Lien du dépôt Git | |
-| SGBD choisi (MySQL ou PostgreSQL) | |
-| Heure de début du TP | |
+| Promotion | DSP 6 |
+| Groupe (numéro ou nom) |  |
+| Lien du dépôt Git | https://github.com/Harley-Ho/examen-20261216 |
+| SGBD choisi (MySQL ou PostgreSQL) | SQLite |
+| Heure de début du TP | 08:42 |
 | Heure de fin du TP | |
 
 ### Membres du binôme
 
 | Nom et prénom | Numéro d'étudiant | Adresse e-mail | Compte Git |
 |---|---|---|---|
-| Étudiant 1 | | | |
-| Étudiant 2 | | | |
+| Étudiant 1 | RAMANANTSOA Harley-Ho | ramanantsoaharleyho@gmail.com | Harley-Ho |
+| Étudiant 2 | RAJAONAH-RATSIMISETRA Soatiana | soatiana.rjnh@gmail.com | Soa10 |
 
 ---
 
@@ -31,7 +31,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
-| 1. Conception et base de données | | | | |
+| 1. Conception et base de données | E1, E2 | 08:46 | | |
 | 2. Requêtes SQL : activité et bénéfices | | | | |
 | 3. Pannes et disponibilité | | | | |
 | 4. Salaire et pourcentages modifiables | | | | |
@@ -43,8 +43,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| | | | |
-| | | | |
+| 09:24 | E2 | Tables identifiees et creation du script | Etape 1 |
+| 09:24 | E1 | Creation de la structure flight | Etape 1 |
 | | | | |
 
 ---
@@ -55,9 +55,12 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Table | Rôle | Colonnes principales |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Chauffeur | Contient la liste des chauffeurs | id_chauffeur, nom_chauffeur |
+| Tracteur | Contient la liste des tracteurs | id_tracteur, nom_tracteur, recette_min |
+| Intervention | Contient les interventions effectuees par jour pour une paire (chauffeur, tracteur) donnee | id_intervention, id_chauffeur, id_tracteur, id_parcelle, date_heure_debut, date_heure_fin, montant_gasoil, recette |
+| Parcelle | Contient la liste des parcelles | id_parcelle, nom_parcelle |
+| Panne | Contient la liste des pannes des tracteurs | id_panne, id_tracteur, date_heure_debut, date_heure_fin |
+| Salaire | Contient le salaire et l'historique de chaque chauffeur | id_salaire, id_chauffeur, id_tracteur, jour, recette |
 
 ### 3.2 Schéma (MCD ou MLD)
 
