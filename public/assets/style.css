@@ -1,0 +1,9 @@
+.container{
+    gap: 80px;
+}
+h1{
+    margin: 40px 0px;
+}
+form{
+    width: 400px;
+}

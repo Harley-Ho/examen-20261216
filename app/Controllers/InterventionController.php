@@ -23,13 +23,36 @@ class InterventionController
         $this->parcelle_model=new ParcelleModel(Flight::db());
     }
 
-    public function showFormulaire(): void
+    public function showFormulaire(string $message = '', string $class = ''): void
     {
         Flight::render('formulaire',[
+            'message'=>$message,
+            'class'=>$class,
             'tracteur'=>$this->tracteur_model->findAllTracteur(),
             'chauffeur'=>$this->chauffeur_model->findAllChauffeur(),
             'parcelle'=>$this->parcelle_model->findAllParcelle()
-            ]);
+        ]);
+    }
+
+    public function insertIntervention(): void
+    {
+        $data=Flight::request()->data;   
+
+        $id_tracteur=(int) $data->id_tracteur;
+        $id_chauffeur=(int) $data->id_chauffeur;
+        $id_parcelle=(int) $data->id_parcelle;
+        $date_heure_debut=$data->date_heure_debut;
+        $date_heure_fin=$data->date_heure_fin;
+        $montant_gasoil=(float) $data->montant_gasoil;
+        $recette=(float) $data->recette;
+        $hectare=(float) $data->hectare;
+
+        if($this->intervention_model->insertIntervention($id_tracteur,$id_chauffeur,$id_parcelle,$date_heure_debut,$date_heure_fin,$montant_gasoil,$recette,$hectare)){
+            $this->showFormulaire('Insertion reussie','alert alert-success');
+        }
+        else{
+            $this->showFormulaire('Insertion echouee','alert alert-danger');
+        }
     }
 
     public function getListe(PDO $db): array{
