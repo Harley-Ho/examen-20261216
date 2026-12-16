@@ -66,20 +66,18 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 Coller ici le schéma (image ou texte) :
 
-```text
-
-```
+>![Schema](Captures/schema.png)
 
 ### 3.3 Choix de conception à justifier
 
 - Où est enregistré le couple chauffeur et tracteur pour une journée ?
-  Réponse :
+  Réponse : Dans la table Intervention parce que c'est l'intervention qui contient le travail realise par un chauffeur sur un tracteur.
 - Comment est modélisée la panne (période avec date de début et date de fin) ?
-  Réponse :
+  Réponse : Elle contient la date de debut et la date de fin de panne pour un tracteur donne, si la date fin est null, le tracteur est donc encore en panne. 
 - Où est stocké le montant de recette minimum par tracteur ?
-  Réponse :
+  Réponse : Dans la table Tracteur car chaque tracteur possede une recette minimum.
 - Où sont stockés les pourcentages de salaire (6 % et 20 %) ?
-  Réponse :
+  Réponse : Ils ne sont stockes nulle part mais sont dans la requete.
 
 ### 3.4 Script de création et données de test
 
