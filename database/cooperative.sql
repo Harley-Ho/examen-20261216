@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS Intervention(
     date_heure_fin TEXT,
     montant_gasoil REAL NOT NULL,
     recette REAL NOT NULL,
+    distance_km REAL NOT NULL
     FOREIGN KEY (id_chauffeur) REFERENCES Chauffeur(id_chauffeur),
     FOREIGN KEY (id_tracteur) REFERENCES Tracteur(id_tracteur),
     FOREIGN KEY (id_parcelle) REFERENCES Parcelle(id_parcelle)
@@ -61,20 +62,41 @@ INSERT INTO Parcelle(nom_parcelle)VALUES
 ('Antanety'),
 ('Behenjy');
 
-INSERT INTO Intervention(id_chauffeur,id_tracteur,id_parcelle,date_heure_debut,date_heure_fin,montant_gasoil,recette) VALUES
-(1,1,1,'2026-12-14 07:30:00','2026-12-14 11:30:00',45000.0,180000.0),
-(2,2,2,'2026-12-14 08:00:00','2026-12-14 12:00:00',38000.0,150000.0),
-(3,3,3,'2026-12-14 09:00:00','2026-12-14 13:30:00',42000.0,165000.0),
-(1,1,2,'2026-12-14 14:00:00','2026-12-14 17:30:00',35000.0,140000.0),
-(2,2,1,'2026-12-15 07:00:00','2026-12-15 11:00:00',40000.0,160000.0),
-(3,3,2,'2026-12-15 08:30:00','2026-12-15 12:30:00',44000.0,175000.0),
-(1,2,3,'2026-12-15 13:30:00','2026-12-15 17:00:00',36000.0,145000.0),
-(3,1,1,'2026-12-16 07:15:00','2026-12-16 11:15:00',46000.0,190000.0),
-(2,3,3,'2026-12-16 08:00:00','2026-12-16 11:45:00',39000.0,155000.0),
-(1,1,2,'2026-12-16 13:00:00','2026-12-16 16:00:00',32000.0,120000.0);
+INSERT INTO Intervention(id_chauffeur,id_tracteur,id_parcelle,date_heure_debut,date_heure_fin,montant_gasoil,recette,distance_km) VALUES
+(1,1,1,'2026-12-14 07:30:00','2026-12-14 11:30:00',45000.0,180000.0,18),
+(2,2,2,'2026-12-14 08:00:00','2026-12-14 12:00:00',38000.0,150000.0,15),
+(3,3,3,'2026-12-14 09:00:00','2026-12-14 13:30:00',42000.0,165000.0,16.5),
+(1,1,2,'2026-12-14 14:00:00','2026-12-14 17:30:00',35000.0,140000.0,14),
+(2,2,1,'2026-12-15 07:00:00','2026-12-15 11:00:00',40000.0,160000.0,16),
+(3,3,2,'2026-12-15 08:30:00','2026-12-15 12:30:00',44000.0,175000.0,17.5),
+(1,2,3,'2026-12-15 13:30:00','2026-12-15 17:00:00',36000.0,145000.0,14.5),
+(3,1,1,'2026-12-16 07:15:00','2026-12-16 11:15:00',46000.0,190000.0,19),
+(2,3,3,'2026-12-16 08:00:00','2026-12-16 11:45:00',39000.0,155000.0,15.5),
+(1,1,2,'2026-12-16 13:00:00','2026-12-16 16:00:00',32000.0,120000.0,12);
 
 INSERT INTO Panne (id_tracteur,date_heure_debut,date_heure_fin)VALUES
 (2,'2026-12-14 14:00:00','2026-12-14 16:30:00'),
 (3,'2026-12-15 14:00:00','2026-12-15 16:00:00'),
 (1,'2026-12-15 15:30:00','2026-12-15 17:15:00'),
 (2,'2026-12-16 09:30:00',NULL);
+
+SELECT
+    DATE(inter.date_heure_debut) AS JOUR,
+    t.id_tracteur AS ID_TRACTEUR,
+    t.nom_tracteur AS NOM_TRACTEUR,
+    c.id_chauffeur AS ID_CHAUFFEUR,
+    c.nom_chauffeur AS NOM_CHAUFFEUR,
+    SUM(inter.hectare) AS HECTARE, 
+    SUM(inter.recette) AS RECETTE,
+    SUM(inter.montant_gasoil) AS GASOIL
+FROM Intervention inter
+JOIN Tracteur t ON inter.id_tracteur=t.id_tracteur
+JOIN Chauffeur c ON inter.id_chauffeur=c.id_chauffeur
+JOIN Parcelle p ON p.id_parcelle=inter.id_parcelle
+GROUP BY
+    DATE(inter.date_heure_debut),
+    t.id_tracteur,
+    c.id_chauffeur
+ORDER BY
+    JOUR,
+    t.id_tracteur;
