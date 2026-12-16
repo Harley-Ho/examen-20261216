@@ -34,7 +34,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 1. Conception et base de données | E1, E2 | 08:46 | 10:49 | OUI |
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 10:49 | 11:56 | OUI |
 | 3. Pannes et disponibilité | E1 | 11:58 | 12:17 | OUI |
-| 4. Salaire et pourcentages modifiables | | | |  |
+| 4. Salaire et pourcentages modifiables | E2 | 12:01 | | NON |
 | 5. Application web (3 pages) | | | | NON |
 | Bonus : interventions les plus rentables | | | | NON |
 | Bonus : taux de pannes mensuel | | | | NON |
@@ -48,6 +48,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10:03 | E1 | Creation et execution de l'init.php pour creer la base | Etape 1 |
 | 10:38 | E2 | Fin Etape 1 | Etape 1 |
 | 11:10 | E1 | Requete 1 | Etape 2 |
+| 11:56 | E2 | Fin Etape 2 | Etape 2 |
+| 12:18 | E1 | Etape 3 | Etape 3 |
 
 ---
 
@@ -167,8 +169,17 @@ Jeu de données : 3 tracteurs,3 chauffeurs,10 interventions,3 jours couverts.
 ```
 
 Résultat obtenu (copie du tableau ou capture) :
-
->![Resultat requete 1](Captures/requete_1.png)
+```text
+2026-12-14|1|TR001|1|RABEMANANJARA Tanjona|32.0|320000.0|80000.0
+2026-12-14|2|TR002|2|RAZAFIMBELO Ryan|15.0|150000.0|38000.0
+2026-12-14|3|TR003|3|RAJAOSON Nomena|16.5|165000.0|42000.0
+2026-12-15|2|TR002|1|RABEMANANJARA Tanjona|14.5|145000.0|36000.0
+2026-12-15|2|TR002|2|RAZAFIMBELO Ryan|16.0|160000.0|40000.0
+2026-12-15|3|TR003|3|RAJAOSON Nomena|17.5|175000.0|44000.0
+2026-12-16|1|TR001|1|RABEMANANJARA Tanjona|12.0|120000.0|32000.0
+2026-12-16|1|TR001|3|RAJAOSON Nomena|19.0|190000.0|46000.0
+2026-12-16|3|TR003|2|RAZAFIMBELO Ryan|15.5|155000.0|39000.0
+```
 
 Difficultés rencontrées :
 
@@ -185,8 +196,11 @@ Difficultés rencontrées :
 ```
 
 Résultat obtenu :
-
->![Resultat requete 2](Captures/requete_2.png)
+```text
+1|TR001|472000.0
+2|TR002|341000.0
+3|TR003|370000.0
+```
 
 Vérification manuelle d'au moins un total (calcul à la main) :
 
@@ -201,8 +215,11 @@ Vérification manuelle d'au moins un total (calcul à la main) :
 ```
 
 Résultat obtenu :
-
->![Resultat requete 3](Captures/requete_3.png)
+```text
+2026-12-14|475000.0
+2026-12-15|360000.0
+2026-12-16|348000.0
+```
 
 ---
 
@@ -240,13 +257,34 @@ Dates testées (au moins une date avec panne, une date sans panne, une date en l
 Règle appliquée : 20 % si recette journalière ≥ recette minimum, 6 % sinon.
 
 ```sql
-
+  SELECT 
+    DATE(inter.date_heure_debut) AS JOUR,
+    SUM(inter.recette) AS RECETTE_JOURNALIERE,
+    CASE
+        WHEN SUM(inter.recette)>=t.recette_min THEN (SUM(inter.recette)*20)/100
+        ELSE (SUM(inter.recette)*6)/100
+    END AS SALAIRE,
+    t.recette_min AS RECETTE_MIN,
+    inter.id_chauffeur AS ID_CHAUFFEUR,
+    c.nom_chauffeur AS NOM_CHAUFFEUR
+  FROM Intervention inter
+  JOIN Chauffeur c ON c.id_chauffeur=inter.id_chauffeur
+  JOIN Tracteur t ON t.id_tracteur=inter.id_tracteur
+  GROUP BY JOUR,inter.id_chauffeur,inter.id_tracteur;
 ```
 
 Résultat obtenu :
 
 ```text
-
+2026-12-14|320000.0|64000.0|60000.0|1|RABEMANANJARA Tanjona
+2026-12-14|150000.0|30000.0|50000.0|2|RAZAFIMBELO Ryan
+2026-12-14|165000.0|33000.0|40000.0|3|RAJAOSON Nomena
+2026-12-15|145000.0|29000.0|50000.0|1|RABEMANANJARA Tanjona
+2026-12-15|160000.0|32000.0|50000.0|2|RAZAFIMBELO Ryan
+2026-12-15|175000.0|35000.0|40000.0|3|RAJAOSON Nomena
+2026-12-16|120000.0|24000.0|60000.0|1|RABEMANANJARA Tanjona
+2026-12-16|155000.0|31000.0|40000.0|2|RAZAFIMBELO Ryan
+2026-12-16|190000.0|38000.0|60000.0|3|RAJAOSON Nomena
 ```
 
 ### Modification des pourcentages

@@ -65,9 +65,9 @@ foreach (
 
 $st=$pdo->prepare('INSERT INTO Tracteur(nom_tracteur,recette_min) VALUES(?,?)');
 foreach(
-    [['TR001',150000.0],
-     ['TR002',130000.0],
-     ['TR003',140000.0]
+    [['TR001',60000.0],
+     ['TR002',50000.0],
+     ['TR003',40000.0]
     ]
     as $row){
     $st->execute($row);

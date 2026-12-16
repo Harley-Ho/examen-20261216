@@ -125,3 +125,19 @@ WHERE id_tracteur NOT IN(
     WHERE date(date_debut)<='2026-12-15'
     AND (date(date_fin) IS NULL OR date(date_fin)>='2026-12-15')
 );
+
+SELECT 
+    DATE(inter.date_heure_debut) AS JOUR,
+    SUM(inter.recette) AS RECETTE_JOURNALIERE,
+    CASE
+        WHEN SUM(inter.recette)>=t.recette_min THEN (SUM(inter.recette)*20)/100
+        ELSE (SUM(inter.recette)*6)/100
+    END AS SALAIRE,
+    t.recette_min AS RECETTE_MIN,
+    inter.id_chauffeur AS ID_CHAUFFEUR,
+    c.nom_chauffeur AS NOM_CHAUFFEUR
+FROM Intervention inter
+JOIN Chauffeur c ON c.id_chauffeur=inter.id_chauffeur
+JOIN Tracteur t ON t.id_tracteur=inter.id_tracteur
+GROUP BY JOUR,inter.id_chauffeur,inter.id_tracteur;
+
