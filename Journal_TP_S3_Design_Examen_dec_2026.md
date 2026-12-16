@@ -14,7 +14,7 @@
 | Lien du dépôt Git | https://github.com/Harley-Ho/examen-20261216 |
 | SGBD choisi (MySQL ou PostgreSQL) | SQLite |
 | Heure de début du TP | 08:42 |
-| Heure de fin du TP | |
+| Heure de fin du TP | 16:29 |
 
 ### Membres du binôme
 
@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1,E2 | 10:49 | 11:56 | OUI |
 | 3. Pannes et disponibilité | E1 | 11:58 | 12:17 | OUI |
 | 4. Salaire et pourcentages modifiables | E1,E2 | 12:01 | 13:25 | OUI |
-| 5. Application web (3 pages) | E1,E2 | 13:26 | | NON |
+| 5. Application web (3 pages) | E1,E2 | 13:26 | 16:29 | OUI |
 | Bonus : interventions les plus rentables | | | | NON |
 | Bonus : taux de pannes mensuel | | | | NON |
 
@@ -55,6 +55,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 15:07 | E2 | requetes liste et salaire | Etape 5 |
 | 15:09 | E1 | Fin Partie 5-Formulaire | Etape 5 |
 | 16:09 | E1 | Fin Partie 5-Liste | Etape 5 |
+| 16:27 | E1 | Fin | Etape 5 |
+| 16:30 | E1 | Fin-2 | Etape 5 |
 
 
 requetes liste et salaire
@@ -347,7 +349,7 @@ Test réalisé (avant et après modification) :
 |---|---|---|---|---|
 | Saisie d'une intervention | / | InterventionController.php ( insertIntervention(), showFormulaire() ) | OUI | E1 |
 | Liste par jour avec filtre sur la date | InterventionController.php | OUI | E1,E2 |
-| Salaire journalier et modification des pourcentages | | | | E1,E2 |
+| Salaire journalier et modification des pourcentages | SalaireController | OUI | E1,E2 |
 
 ### 7.3 Captures d'écran
 
@@ -357,7 +359,8 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 >![Schema](Captures/saisie.png)
 - Liste par jour :
 >![Schema](Captures/liste.png)
-- Salaire : `![salaire](captures/salaire.png)`
+- Salaire : 
+>![Schema](Captures/salaire.png)
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
@@ -402,7 +405,7 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Fonctionnalités opérationnelles
 
--
+- Toutes
 
 ### Points bloquants restants
 
@@ -417,4 +420,4 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
 
-Signatures (noms) : 
+Signatures (noms) : Harley,Soatiana
