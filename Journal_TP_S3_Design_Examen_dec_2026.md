@@ -43,8 +43,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| | | | |
-| | | | |
+| 09:24 | E2 | Tables identifiees et creation du script | Etape 1 |
+| 09:24 | E1 | Creation de la structure flight | Etape 1 |
 | | | | |
 
 ---
