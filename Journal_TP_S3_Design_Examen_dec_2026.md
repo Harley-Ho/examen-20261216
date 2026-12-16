@@ -329,11 +329,11 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | |
-| Contrôleurs | |
-| Modèles ou accès base de données | |
-| Vues | |
-| Configuration de la base | |
+| Fichier de routes | route.php |
+| Contrôleurs | InterventionContoller.php |
+| Modèles ou accès base de données | InterventionModel.php, ChauffeurModel.php, ParcelleModel.php, TracteurModel.php |
+| Vues | formulaire.php, liste.php, salaire.php |
+| Configuration de la base | database/init.php |
 
 ### 7.2 Pages réalisées
 
