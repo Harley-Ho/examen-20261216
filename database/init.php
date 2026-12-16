@@ -97,6 +97,17 @@ foreach(
     $st->execute($intervention);
 }
 
+$st=$pdo->prepare('INSERT INTO Panne(id_tracteur, date_heure_debut, date_heure_fin) VALUES(?, ?, ?)');
+foreach (
+    [[2,'2026-12-14 14:00:00','2026-12-14 16:30:00'],
+     [3,'2026-12-15 14:00:00','2026-12-15 16:00:00'],
+     [1,'2026-12-15 15:30:00','2026-12-15 17:15:00'],
+     [2,'2026-12-16 09:30:00',null],
+    ]as $panne
+) {
+    $st->execute($panne);
+}
+
 $pdo->commit();
 
 echo "Base créée : database/cooperative.sqlite\n";
